@@ -4679,6 +4679,228 @@
             color: var(--color-text-primary);
         }
 
+        /* ============================================
+           NEW: Results Chart Header Section
+           ============================================ */
+
+        .results-chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .results-chart-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+            margin: 0;
+            line-height: 1.2;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .classification-badge {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: 20px;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .classification-badge:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .classification-badge.low-hanging {
+            background-color: #E8F7F1;
+            color: #00A651;
+            border-color: #00A651;
+        }
+
+        .classification-badge.transformation {
+            background-color: #FFF8E8;
+            color: #FFC000;
+            border-color: #FFC000;
+        }
+
+        .classification-badge.tactical {
+            background-color: #F3E8FF;
+            color: #7030A0;
+            border-color: #7030A0;
+        }
+
+        .classification-badge.containment {
+            background-color: #FFE8E8;
+            color: #C00000;
+            border-color: #C00000;
+        }
+
+        /* ============================================
+           NEW: Results Qualifiers Row Section
+           ============================================ */
+
+        .results-qualifiers-row {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .results-qualifiers-row.hidden {
+            display: none !important;
+        }
+
+        .results-qualifiers-label {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-regular);
+            color: var(--color-text-muted);
+            white-space: nowrap;
+            min-width: 100px;
+        }
+
+        .results-qualifiers-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            flex: 1;
+        }
+
+        .results-qualifiers-badges .qualifier-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border-light);
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            min-height: 32px;
+        }
+
+        .results-qualifiers-badges .qualifier-badge:hover {
+            background-color: var(--color-bg-primary);
+            border-color: var(--color-border-medium);
+        }
+
+        .results-qualifiers-badges .qualifier-badge svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .results-qualifiers-badges .qualifier-badge.mandatory {
+            color: #C00000;
+            border-color: #C00000;
+        }
+        .results-qualifiers-badges .qualifier-badge.mandatory svg { stroke: #C00000; }
+
+        .results-qualifiers-badges .qualifier-badge.safety-critical {
+            color: #CC9900;
+            border-color: #FFC000;
+        }
+        .results-qualifiers-badges .qualifier-badge.safety-critical svg { stroke: #FFC000; }
+
+        .results-qualifiers-badges .qualifier-badge.regulatory {
+            color: #00A651;
+            border-color: #00A651;
+        }
+        .results-qualifiers-badges .qualifier-badge.regulatory svg { stroke: #00A651; }
+
+        .results-qualifiers-badges .qualifier-badge.environmental {
+            color: #7030A0;
+            border-color: #7030A0;
+        }
+        .results-qualifiers-badges .qualifier-badge.environmental svg { stroke: #7030A0; }
+
+        .results-qualifiers-badges .qualifier-badge.hardware {
+            color: #2E5C8A;
+            border-color: #2E5C8A;
+        }
+        .results-qualifiers-badges .qualifier-badge.hardware svg { stroke: #2E5C8A; }
+
+        .results-qualifiers-badges .qualifier-badge.risk {
+            color: #CC6600;
+            border-color: #FF8800;
+        }
+        .results-qualifiers-badges .qualifier-badge.risk svg { stroke: #FF8800; }
+
+        /* ============================================
+           NEW: Results Scores Summary
+           ============================================ */
+
+        .results-chart-section {
+            margin: var(--spacing-2xl) 0;
+            text-align: center;
+        }
+
+        .results-scores-summary {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+        }
+
+        .results-scores-summary-value {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-primary);
+        }
+
+        /* ============================================
+           RESPONSIVE: Mobile Adjustments
+           ============================================ */
+
+        @media (max-width: 767px) {
+            .results-content {
+                padding: var(--spacing-xl);
+            }
+
+            .results-chart-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+            }
+
+            .results-chart-title {
+                width: 100%;
+                font-size: var(--font-size-xl);
+            }
+
+            .classification-badge {
+                width: 100%;
+                text-align: center;
+            }
+
+            .results-qualifiers-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-sm);
+            }
+
+            .results-qualifiers-badges {
+                width: 100%;
+            }
+
+            .results-qualifiers-badges .qualifier-badge {
+                flex: 0 1 calc(50% - 3px);
+            }
+        }
+
         #assessmentResultsChart {
             max-width: 100%;
             height: auto;
@@ -6075,36 +6297,22 @@
             </div>
 
             <div class="results-content">
-                <!-- Score Cards -->
-                <div class="score-cards">
-                    <div class="score-card">
-                        <div class="score-card-label">Strategic Importance</div>
-                        <div class="score-card-number" id="resultsStrategicScore">--</div>
-                        <div class="score-card-denominator">out of 100</div>
-                    </div>
-                    <div class="score-card">
-                        <div class="score-card-label">Operational Complexity</div>
-                        <div class="score-card-number" id="resultsComplexityScore">--</div>
-                        <div class="score-card-denominator">out of 100</div>
+                <!-- Title & Classification Badge Row -->
+                <div class="results-chart-header">
+                    <h3 class="results-chart-title">Portfolio Quadrant Visualization</h3>
+                    <div class="classification-badge low-hanging" id="resultsClassificationBadge">
+                        Low Hanging Fruit
                     </div>
                 </div>
 
-                <!-- Classification Badge -->
-                <div class="classification-display">
-                    <div class="classification-badge-large assessment-badge" id="resultsClassificationBadge">
-                        Category
-                    </div>
-
-                    <!-- Qualifiers -->
-                    <div class="qualifiers-display" id="resultsQualifiersContainer">
-                        <h3>Qualifiers</h3>
-                        <div id="resultsQualifiersList"></div>
-                    </div>
+                <!-- Qualifiers Row -->
+                <div class="results-qualifiers-row hidden" id="resultsQualifiersRow">
+                    <span class="results-qualifiers-label">Qualifiers</span>
+                    <div class="results-qualifiers-badges" id="resultsQualifiersList"></div>
                 </div>
 
-                <!-- Chart -->
-                <div class="chart-display">
-                    <h3>Portfolio Quadrant Visualization</h3>
+                <!-- Chart Section -->
+                <div class="results-chart-section">
                     <canvas id="assessmentResultsChart" width="800" height="800"></canvas>
 
                     <div class="chart-legend-assessment">
@@ -6129,6 +6337,12 @@
                         <p style="margin-top: var(--spacing-md); font-size: 12px; color: var(--color-text-secondary);">
                             Dot size represents annual cost (larger = higher cost)
                         </p>
+                    </div>
+
+                    <div class="results-scores-summary">
+                        Strategic Importance: <span class="results-scores-summary-value" id="resultsSummaryStrategic">--</span>
+                        <span style="margin: 0 8px;">/</span>
+                        Operational Complexity: <span class="results-scores-summary-value" id="resultsSummaryComplexity">--</span>
                     </div>
                 </div>
 
@@ -6709,11 +6923,6 @@ console.log('html2pdf.js library loaded successfully');
                     // Initialize dashboard with loaded data
                     initializeDashboard();
 
-                    // Show success message (brief delay to ensure page is visible)
-                    setTimeout(() => {
-                        alert(`Successfully loaded app.json:\n\n• ${appCount} application${appCount !== 1 ? 's' : ''}\n• ${tagCount} tag${tagCount !== 1 ? 's' : ''}\n• ${assessmentCount} assessment${assessmentCount !== 1 ? 's' : ''}`);
-                    }, 100);
-
                 } catch (err) {
                     showAlert('error', `Error loading file: ${err.message}`);
                     console.error('Load error:', err);
@@ -6790,9 +6999,20 @@ console.log('html2pdf.js library loaded successfully');
             } else if (pageName === 'assessmentForm') {
                 document.getElementById('assessmentFormPage').classList.remove('hidden');
                 // Initialize assessment form
-                currentAssessment = null;
+                currentAssessment = {
+                    id: 'ASS' + Date.now(),
+                    applicationId: '',
+                    applicationName: '',
+                    assessorName: '',
+                    assessmentDate: new Date().toISOString().split('T')[0],
+                    responses: {},
+                    scores: {},
+                    category: '',
+                    qualifiers: []
+                };
                 document.getElementById('assessmentForm').reset();
                 document.getElementById('selectedApplicationId').value = '';
+                document.getElementById('assessmentDate').value = currentAssessment.assessmentDate;
                 buildAssessmentQuestionnaire();
                 updateAssessmentProgress();
             } else if (pageName === 'config') {
@@ -11186,6 +11406,43 @@ console.log('html2pdf.js library loaded successfully');
         // ASSESSMENT RESULTS PAGE FUNCTIONS
         // ================================================
 
+        // Helper: Get CSS class for classification badge
+        function getCategoryClass(category) {
+            const classMap = {
+                'Low Hanging Fruit': 'low-hanging',
+                'Transformation Anchor': 'transformation',
+                'Tactical Utility': 'tactical',
+                'Containment Liability': 'containment'
+            };
+            return classMap[category] || 'low-hanging';
+        }
+
+        // Helper: Get qualifier icon SVG
+        function getQualifierIcon(qualifierName) {
+            const icons = {
+                'Mandatory': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5s-5 2.24-5 5v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>',
+                'Safety Critical': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>',
+                'Regulatory Compliance': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M9 12h6M9 16h6"/></svg>',
+                'Environmental Impact': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.92 7.02C17.45 4.18 14.97 2 12 2c-2.72 0-5.15 1.58-6.38 3.86-.48.6-1.12 1.26-1.92 1.92v2h2.77C5.03 10.3 4 11.69 4 13.5 4 17.92 7.58 21.5 12 21.5s8-3.58 8-8c0-2.86-1.44-5.37-3.6-6.88l-2.48-2.6z"/></svg>',
+                'Hardware-Coupled': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 2c-.55 0-1 .45-1 1v2H5c-.55 0-1 .45-1 1v3h2v-2h3v10H5v-2H3v3c0 .55.45 1 1 1h3v2c0 .55.45 1 1 1h2v-2h2v2h2c.55 0 1-.45 1-1v-2h3c.55 0 1-.45 1-1v-3h-2v2h-3V6h3v2h2V5c0-.55-.45-1-1-1h-3V3c0-.55-.45-1-1-1h-2v2H9V3c0-.55-.45-1-1-1zm0 4h6v6H9zm1 1v4h4v-4h-4z"/></svg>',
+                'Risk Identified': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'
+            };
+            return icons[qualifierName] || '';
+        }
+
+        // Helper: Get qualifier CSS class
+        function getQualifierClass(qualifierName) {
+            const classMap = {
+                'Mandatory': 'mandatory',
+                'Safety Critical': 'safety-critical',
+                'Regulatory Compliance': 'regulatory',
+                'Environmental Impact': 'environmental',
+                'Hardware-Coupled': 'hardware',
+                'Risk Identified': 'risk'
+            };
+            return classMap[qualifierName] || '';
+        }
+
         function viewAssessmentResults(index) {
             const assessment = appData.assessments[index];
             if (!assessment) return;
@@ -11206,54 +11463,30 @@ console.log('html2pdf.js library loaded successfully');
             document.getElementById('resultsAssessorName').textContent = `Assessor: ${assessment.assessorName}`;
             document.getElementById('resultsAssessmentDate').textContent = `Date: ${assessment.assessmentDate}`;
 
-            // Scores
-            document.getElementById('resultsStrategicScore').textContent = assessment.scores.strategic;
-            document.getElementById('resultsComplexityScore').textContent = assessment.scores.complexity;
-
-            // Classification Badge
+            // Update Classification Badge with proper class
             const badge = document.getElementById('resultsClassificationBadge');
             badge.textContent = assessment.category;
-            badge.className = 'classification-badge-large assessment-badge';
+            badge.className = 'classification-badge ' + getCategoryClass(assessment.category);
 
-            if (assessment.category.includes('Low Hanging')) {
-                badge.classList.add('badge-low-hanging');
-            } else if (assessment.category.includes('Transformation')) {
-                badge.classList.add('badge-transformation');
-            } else if (assessment.category.includes('Tactical')) {
-                badge.classList.add('badge-tactical');
-            } else if (assessment.category.includes('Containment')) {
-                badge.classList.add('badge-containment');
-            }
+            // Update Score Summary
+            document.getElementById('resultsSummaryStrategic').textContent = assessment.scores.strategic || '--';
+            document.getElementById('resultsSummaryComplexity').textContent = assessment.scores.complexity || '--';
 
-            // Qualifiers
+            // Update Qualifiers with icons
+            const qualifiersRow = document.getElementById('resultsQualifiersRow');
             const qualifiersList = document.getElementById('resultsQualifiersList');
             qualifiersList.innerHTML = '';
 
             if (assessment.qualifiers && assessment.qualifiers.length > 0) {
-                document.getElementById('resultsQualifiersContainer').style.display = 'block';
+                qualifiersRow.classList.remove('hidden');
                 assessment.qualifiers.forEach(q => {
-                    const span = document.createElement('span');
-                    span.className = 'qualifier-badge';
-                    span.textContent = q;
-
-                    if (q === 'Mandatory') {
-                        span.classList.add('qualifier-mandatory');
-                    } else if (q === 'Regulatory Compliance') {
-                        span.classList.add('qualifier-regulatory');
-                    } else if (q === 'Safety Critical') {
-                        span.classList.add('qualifier-safety');
-                    } else if (q === 'Environmental Impact') {
-                        span.classList.add('qualifier-environmental');
-                    } else if (q === 'Hardware-Coupled') {
-                        span.classList.add('qualifier-hardware');
-                    } else if (q === 'Risk Identified') {
-                        span.classList.add('qualifier-risk');
-                    }
-
-                    qualifiersList.appendChild(span);
+                    const badge = document.createElement('div');
+                    badge.className = 'qualifier-badge ' + getQualifierClass(q);
+                    badge.innerHTML = getQualifierIcon(q) + '<span>' + q + '</span>';
+                    qualifiersList.appendChild(badge);
                 });
             } else {
-                document.getElementById('resultsQualifiersContainer').style.display = 'none';
+                qualifiersRow.classList.add('hidden');
             }
 
             // Draw chart
